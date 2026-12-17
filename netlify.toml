@@ -1,0 +1,23 @@
+[build]
+  # The pnpm workspace lives in app/. Keeping the repository root free of a
+  # package.json means Netlify deploys don't stop to ask which of the
+  # workspace's packages to deploy.
+  base = "app"
+  # Dependencies are installed explicitly so the build also works where no
+  # automatic install step runs. On Netlify's build image this is a fast no-op.
+  command = "pnpm install --frozen-lockfile && pnpm --filter @workspace/finance-tracker build"
+  # Relative to the base directory.
+  publish = "artifacts/finance-tracker/dist/public"
+
+[build.environment]
+  NODE_VERSION = "22"
+  PNPM_VERSION = "10"
+  # The frontend's vite.config.ts fails without these two variables.
+  PORT = "8888"
+  BASE_PATH = "/"
+
+# Support client-side routes in the React application.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
